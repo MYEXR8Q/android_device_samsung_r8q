@@ -22,7 +22,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from r8q device
 $(call inherit-product, device/samsung/r8q/device.mk)
 
-# Inherit some common Lineage stuff
+# Inherit some common Lunaris-AOSP stuff
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 # Boot animation
@@ -37,6 +37,24 @@ PRODUCT_MODEL := SM-G780G
 PRODUCT_MANUFACTURER := samsung
 
 PRODUCT_GMS_CLIENTID_BASE := android-samsung
+
+# Lunaris-AOSP Flags
+TARGET_CUSTOM_UDFPS := true
+WITH_GMS := false
+WITH_GMS_COMMS_SUITE := false
+WITH_PIXEL_LAUNCHER := false
+TARGET_USE_MAPS := false
+TARGET_USE_FILES := false
+TARGET_USE_GPHOTOS := false
+TARGET_USE_WALLPAPERS := true
+USE_REALITY_ENGINE := true
+
+$(call soong_config_set,surfaceflinger,frame_rate_category_high,120)
+$(call soong_config_set,surfaceflinger,frame_rate_category_min,60)
+
+SURFACE_FLINGER_BOOST := true
+
+TARGET_SYSTEM_PROP += $(DEVICE_PATH)/rom.prop
 
 # Use the latest approved GMS identifiers
 PRODUCT_BUILD_PROP_OVERRIDES += \
